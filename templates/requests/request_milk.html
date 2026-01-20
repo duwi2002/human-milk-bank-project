@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>Request Milk</h3>
+<form method="post">
+    <input class="form-control mb-2" name="hospital" placeholder="Hospital Name">
+    <input class="form-control mb-2" name="quantity" placeholder="Quantity (ml)">
+    <button class="btn btn-primary">Submit Request</button>
+</form>
+{% endblock %}

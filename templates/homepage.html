@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .hero-section {
+        height: 500px;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+    }
+</style>
+
+<section class="hero-section" data-bg="{{ url_for('static', filename='img/herobg.jpg') }}">
+    <div class="container mx-auto text-white py-32 text-center">
+        <h1 class="text-5xl font-extrabold mb-4">Every Drop Counts</h1>
+        <p class="text-xl mb-6">Helping tiny lives grow with donor human milk</p>
+        <a href="{{ url_for('donors_page') }}" class="btn btn-primary btn-lg me-3">Become a Donor</a>
+        <a href="{{ url_for('milk_page') }}" class="btn btn-outline-light btn-lg">Support Us</a>
+    </div>
+</section>
+
+<section class="container mx-auto my-16 px-4">
+    <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold mb-4">Our Mission</h2>
+        <p class="text-lg text-gray-700">To provide safe, pasteurized donor human milk to infants in need, supporting
+            their health and development.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Safe Donation</h5>
+                    <p class="card-text">All donors undergo rigorous screening to ensure the safety of the milk.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Quality Processing</h5>
+                    <p class="card-text">Our state-of-the-art facilities ensure milk is pasteurized and stored under
+                        optimal conditions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const heroSection = document.querySelector('.hero-section');
+        const bgImage = heroSection.getAttribute('data-bg');
+        console.log('Background image URL:', bgImage);
+        if (bgImage) {
+            heroSection.style.backgroundImage = `url('${bgImage}')`;
+        }
+    });
+</script>
+
+{% endblock %}
